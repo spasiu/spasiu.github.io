@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&amp;family=EB+Garamond:ital,wght@1,500&amp;display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/app-DaJzKejS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BZ4H0Yf4.css">
+  <script type="module" crossorigin src="./assets/app-DWUOoD1E.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/data-DkHZQVRg.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DTYDpoJF.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -21,6 +21,7 @@
         <button type="button" role="radio" aria-checked="true" data-game="bones">Bones</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="muscles">Muscles</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="organs">Organs</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="features"><span class="switch-full">Bone features</span><span class="switch-short" aria-hidden="true">Features</span></button>
       </div>
       <button class="btn" id="open-options" type="button">Options</button>
       <div class="progress" id="progress" role="progressbar" aria-label="Bones in place" aria-valuemin="0" aria-valuemax="206" aria-valuenow="0"><i id="progress-fill"></i></div>
@@ -49,6 +50,7 @@
           <details class="about" id="about" hidden>
             <summary id="about-summary">About this bone</summary>
             <p class="about-text" id="about-text"></p>
+            <div class="about-facts" id="about-facts" hidden></div>
             <div class="about-heads" id="about-heads" hidden></div>
             <a class="about-link" id="about-link" href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Read more on Wikipedia</a>
           </details>
@@ -70,6 +72,7 @@
       <p class="coach" id="coach" hidden>Pull a bone out of the drawer and into the body.</p>
       <div class="beacon" id="beacon" hidden></div>
       <div class="locator" id="locator" hidden></div>
+      <div class="found" id="found" hidden></div>
       <div class="set-label" id="set-label" hidden></div>
       <div class="site-label" id="site-label" role="status" hidden></div>
 
@@ -87,6 +90,20 @@
 
     <aside class="drawer" id="drawer" aria-label="Drawer of bones">
       <div class="drawer-head">
+        <div class="find" id="find" role="search">
+          <button class="find-open" id="find-open" type="button" aria-expanded="false" aria-controls="find-box">
+            <svg class="find-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14.2 14.2"/></svg>
+          </button>
+          <div class="find-box" id="find-box">
+            <svg class="find-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14.2 14.2"/></svg>
+            <input class="find-input" id="find-input" type="search" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+            <button class="find-close" id="find-close" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+          </div>
+          <ul class="find-list" id="find-list" role="listbox" hidden></ul>
+          <p class="find-count" id="find-count" role="status"></p>
+        </div>
         <div class="chips" id="chips" role="group" aria-label="Show bones from"></div>
         <div class="see" id="see" role="group" aria-label="See-through"></div>
       </div>
@@ -115,7 +132,14 @@
       <section>
         <label class="toggle">
           <input type="checkbox" id="names">
-          <span><strong>Show bone names</strong><small>Turn this off to identify each bone by its shape. A bone's name and description appear once it is in place.</small></span>
+          <span><strong>Show bone names</strong><small>Turn this off to identify each bone by its shape. A bone's name and description appear once it is in place, and the drawer's search is put away meanwhile.</small></span>
+        </label>
+      </section>
+
+      <section id="haptics-section" hidden>
+        <label class="toggle">
+          <input type="checkbox" id="haptics">
+          <span><strong>Haptics</strong><small>A light tap when a piece comes up out of the drawer and when it reaches its spot (on Relaxed and Standard), a firmer one when a muscle's end or an organ's connection holds, and a thud when it is in place.</small></span>
         </label>
       </section>
 
@@ -131,6 +155,7 @@
           <li>To slide the body across the view, drag with two fingers on a touch screen, or with the right button, or hold Space and drag. To roll the view, twist two fingers or hold Alt and drag.</li>
           <li>With a bone in hand, a tap on the body puts it on that spot. With nothing in hand, a tap on a set bone names it. Double-tap to zoom in.</li>
           <li>Open About this bone, under the name of the bone in hand, for a short description and a link to its Wikipedia article.</li>
+          <li>To find one by name, type part of it in the search box of the drawer (on a phone, tap the magnifier beside the tabs first) and pick from the list. One still in the drawer is shown there; one already in the body is brought into view, ringed, and for a moment shows through whatever covers it. A bone answers to its Latin name too, and a group's name finds its members: try hamstring or rotator cuff in Muscles. In Bone features it finds a bone to bring up, then that bone's features. With names turned off there is no search, but for a bone's features.</li>
         </ul>
       </section>
 
@@ -140,7 +165,7 @@
           <li>Switch to Muscles at the top to dress the finished skeleton. Each muscle has ends to attach: its origins and its insertions, one for every head or tendon.</li>
           <li>Pull a muscle out of the drawer and it comes out held by one end, in the pose it has in the body, its belly firm and its ends loose. Take that end to the spot on the bone where it attaches. When it is on the spot the spot is named; let go and it stays on, and the muscle droops from it.</li>
           <li>Each end still loose has a handle, red for an origin and blue for an insertion. Drag a handle to its spot to attach that end. The head it belongs to lights up while you hold it. Dragging the muscle by anything else just moves it about. Once every end is on, the muscle settles into its shape.</li>
-          <li>The panel under its name lists each end, the head it belongs to and where it goes, and About this muscle lists its heads. On Relaxed, the spots for the muscle in hand are marked on the bones in the same colours. Show me where marks them on any setting.</li>
+          <li>The panel under its name lists each end, the head it belongs to and where it goes, and About this muscle gives its action, its synergists (the muscles that help it), its antagonists (the muscles that oppose it) and its heads. On Relaxed, the spots for the muscle in hand are marked on the bones in the same colours. Show me where marks them on any setting.</li>
           <li>The drawer draws longer muscles larger, but not all to one scale, so that small ones can still be seen. The number under each is its real length.</li>
         </ul>
       </section>
@@ -153,6 +178,18 @@
           <li>A connection carried close to its spot on screen drops to that spot's depth, so you can join it from any angle.</li>
           <li>Organs keep their shape, so once one connection is made the organ hangs where it belongs, and each of its other connections that comes to rest on its spot joins by itself. With every connection made, the organ settles into place. One left off its spot (on Expert, say) still has its handle: drag it there.</li>
           <li>The panel lists each connection in its colour. On Relaxed, the spots for the organ in hand glow in the same colours, wherever they are in the body. Show me where marks them on any setting.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Bone features</h3>
+        <ul class="howto">
+          <li>Switch to Bone features at the top to learn the named parts of each bone: its heads and necks, processes, tubercles, fossae, borders and openings. Pick a bone in the drawer, or tap one on the skeleton, and it comes up on its own, life-size, to turn and zoom as you would the body.</li>
+          <li>The drawer then holds that bone's features. Drag one onto the bone: it rides the surface under your finger or pointer, and drops into an opening, such as a foramen, as you pass over it. Let go on its spot and it sets. With a feature in hand, a tap on the bone puts it there.</li>
+          <li>Closeness is measured along the bone's surface, and how close you must be depends on the setting and on how near the next feature is: where features crowd together it takes more care. On Relaxed the spots still to fill are marked while a feature is in hand, and Show me where turns the bone to face its spot and makes it pulse.</li>
+          <li>On a bone of the midline that has a feature on each side (a vertebra's transverse processes, the mental foramina of the jaw), either side counts.</li>
+          <li>Names, beside the tabs, labels every feature in place; a tap on a dot names one. Bones goes back to the skeleton. Each bone keeps its own progress, and the skeleton tints the bones that are done.</li>
+          <li>The features are drawn on the man's skeleton, in either body.</li>
         </ul>
       </section>
 
@@ -194,11 +231,13 @@
         <p class="quiet">Bone and body shapes: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a>, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. The meshes were simplified for the web, the coccyx was separated from the sacrum, teeth are attached to their jaws, and the body surface was smoothed into a neutral figure and eased outward by up to 4 mm where a bone would otherwise touch it. Bones are life-size relative to the body. Drawer pictures are to scale within each region.</p>
         <p class="quiet">The six ear ossicles are not part of that dataset. The ones here are simplified stand-ins modelled for this app.</p>
         <h3>About the female body</h3>
-        <p class="quiet">The woman's hip bones, sacrum and coccyx, the hips and breasts of her outline, and her uterus, uterine tubes, ovaries, bladder and mammary glands come from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener noreferrer">Human Reference Atlas 3D Reference Object Library</a> (HuBMAP), licensed under CC Attribution 4.0 International, made from the Visible Human Project female dataset of the U.S. National Library of Medicine. Her pelvis was fitted to this skeleton's hip joints and lowest vertebra, keeping its shape, and scaled with them; her organs keep their place in it. The muscles on the pelvis were carried onto hers, and the man's outline was eased over his genitals.</p>
+        <p class="quiet">The woman's hip bones, sacrum and coccyx, the hips of her outline, and her uterus, uterine tubes, ovaries, bladder and mammary glands come from the <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener noreferrer">Human Reference Atlas 3D Reference Object Library</a> (HuBMAP), licensed under CC Attribution 4.0 International, made from the Visible Human Project female dataset of the U.S. National Library of Medicine. Her pelvis was fitted to this skeleton's hip joints and lowest vertebra, keeping its shape, and scaled with them; her organs keep their place in it. The breasts of her outline were drawn for this app, and her mammary glands were fitted inside them. The muscles on the pelvis were carried onto hers, and the man's outline was eased over his genitals.</p>
         <h3>About the descriptions</h3>
         <p class="quiet">Each bone's description is a short summary written for this app from its article on the English Wikipedia, which the link under it opens.</p>
         <h3>About the muscle models</h3>
-        <p class="quiet">Muscle shapes come from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (CC Attribution 4.0) and, for the muscles BodyParts3D does not model (masseter, temporalis, the pterygoids, latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis, quadratus lumborum, multifidus, extensor digitorum brevis and the dorsal interossei of the foot), from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, fitted onto this skeleton. The muscle models as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each muscle attaches was found from where it touches its bones, checked against standard anatomy. Each muscle's description was written for this app; the link under it opens its article on the English Wikipedia.</p>
+        <p class="quiet">Muscle shapes come from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (CC Attribution 4.0) and, for the muscles BodyParts3D does not model (masseter, temporalis, the pterygoids, latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis, quadratus lumborum, multifidus, extensor digitorum brevis and the dorsal interossei of the foot), from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, fitted onto this skeleton. The muscle models as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each muscle attaches was found from where it touches its bones, checked against standard anatomy. Each muscle's description, action, synergists and antagonists were written for this app from standard anatomy; the link under them opens its article on the English Wikipedia.</p>
+        <h3>About the bone features</h3>
+        <p class="quiet">The detailed bones of Bone features, and where each feature is on them, come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, whose labels name the features of its bones and point to each one; each of its bones is fitted onto this skeleton. Where the atlas labels one bone of a series and not the others (the third lumbar vertebra, the fourth cervical, the sixth rib, the third metacarpal and metatarsal, the phalanges of the middle finger and the third toe), its features were carried onto the rest by fitting the labelled bone onto each. A left bone is the mirror image of the right. The Latin names are the Terminologia Anatomica's (TA2), as Z-Anatomy lists them. The bone features as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>.</p>
         <h3>About the organ models</h3>
         <p class="quiet">Organ shapes come from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (CC Attribution 4.0) and, for what BodyParts3D does not model (the lobes of the lungs, the chambers of the heart, the lobes of the cerebrum, the parotid and thyroid glands), from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, fitted onto this skeleton, as is the ductus deferens. The woman's organs are from the Human Reference Atlas, as above. The cecum and the sigmoid colon were cut from BodyParts3D's ascending and descending colon. The organ models as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each connection goes was found from where the organ meets its neighbour, checked against standard anatomy. Each organ's description was written for this app; the link under it opens its article on the English Wikipedia.</p>
       </section>
