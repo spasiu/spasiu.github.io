@@ -6,9 +6,9 @@
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/app-DWUOoD1E.js"></script>
+  <script type="module" crossorigin src="./assets/app-C1CFlGs-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/data-DkHZQVRg.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DTYDpoJF.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DqRmgepj.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -47,6 +47,26 @@
             <p class="bone-tip" id="bone-tip"></p>
           </div>
           <ol class="ends" id="ends" aria-label="Where it attaches" hidden></ol>
+          <section class="mover" id="mover" aria-label="Show it at work" hidden>
+            <div id="mover-body">
+              <div class="mover-moves" id="mover-moves" role="radiogroup" aria-label="Movement"></div>
+              <div class="mover-row">
+                <button class="mover-play" id="mover-play" type="button" aria-pressed="false" aria-label="Play the movement">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="mover-icon-play" d="M5 3.2v9.6L13 8z"/><path class="mover-icon-pause" d="M4.5 3.2h2.6v9.6H4.5zM8.9 3.2h2.6v9.6H8.9z"/></svg>
+                </button>
+                <div class="mover-track" id="mover-track">
+                  <input class="mover-amount" id="mover-amount" type="range" min="0" max="1000" step="1" value="0" aria-label="From stretched to contracted">
+                  <i class="mover-rest" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="mover-ends" aria-hidden="true"><span>Stretched</span><span>At rest</span><span>Contracted</span></div>
+              <div class="mover-after">
+                <p class="mover-key" id="mover-key" hidden><span class="key-with" id="mover-with"></span><span class="key-against" id="mover-against"></span></p>
+                <button class="mover-stop" id="mover-stop" type="button" hidden>Back to rest</button>
+              </div>
+            </div>
+            <p class="mover-none" id="mover-none" hidden>Its actions move no bone the skeleton can show.</p>
+          </section>
           <details class="about" id="about" hidden>
             <summary id="about-summary">About this bone</summary>
             <p class="about-text" id="about-text"></p>
@@ -165,6 +185,7 @@
           <li>Switch to Muscles at the top to dress the finished skeleton. Each muscle has ends to attach: its origins and its insertions, one for every head or tendon.</li>
           <li>Pull a muscle out of the drawer and it comes out held by one end, in the pose it has in the body, its belly firm and its ends loose. Take that end to the spot on the bone where it attaches. When it is on the spot the spot is named; let go and it stays on, and the muscle droops from it.</li>
           <li>Each end still loose has a handle, red for an origin and blue for an insertion. Drag a handle to its spot to attach that end. The head it belongs to lights up while you hold it. Dragging the muscle by anything else just moves it about. Once every end is on, the muscle settles into its shape.</li>
+          <li>A muscle in place can be shown at work. Tap it, pick one of its movements in its panel, then drag the slider from Stretched to Contracted, or press play. The bones move as the movement moves them, the muscles in place go with them, the ones that work with it turn amber, the ones that work against it turn blue, and the rest go see-through. Back to rest, or tapping something else, puts it all back. It is a picture of the movement, not a simulation: the joints turn about fixed axes by textbook ranges.</li>
           <li>The panel under its name lists each end, the head it belongs to and where it goes, and About this muscle gives its action, its synergists (the muscles that help it), its antagonists (the muscles that oppose it) and its heads. On Relaxed, the spots for the muscle in hand are marked on the bones in the same colours. Show me where marks them on any setting.</li>
           <li>The drawer draws longer muscles larger, but not all to one scale, so that small ones can still be seen. The number under each is its real length.</li>
         </ul>
