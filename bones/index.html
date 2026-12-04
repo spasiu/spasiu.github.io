@@ -6,9 +6,9 @@
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/app-C1CFlGs-.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/data-DkHZQVRg.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DqRmgepj.css">
+  <script type="module" crossorigin src="./assets/app-CwBmeLEC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/data-DPni9fYP.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CGBf-2li.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -22,6 +22,10 @@
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="muscles">Muscles</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="organs">Organs</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="features"><span class="switch-full">Bone features</span><span class="switch-short" aria-hidden="true">Features</span></button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="fascia">Fascia</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="vessels" aria-label="Blood vessels">Vessels</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="nerves">Nerves</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="lymph">Lymph</button>
       </div>
       <button class="btn" id="open-options" type="button">Options</button>
       <div class="progress" id="progress" role="progressbar" aria-label="Bones in place" aria-valuemin="0" aria-valuemax="206" aria-valuenow="0"><i id="progress-fill"></i></div>
@@ -89,6 +93,28 @@
         </div>
       </section>
 
+      <section class="note-card" id="note-card" aria-label="About this place" hidden>
+        <div class="note-plate" id="note-plate" aria-live="polite">
+          <p class="note-kind" id="note-kind"></p>
+          <h2 class="bone-name" id="note-title"></h2>
+          <p class="bone-len" id="note-sub"></p>
+          <div class="note-steps">
+            <button class="note-step" id="note-prev" type="button"></button>
+            <button class="note-step" id="note-next" type="button"></button>
+          </div>
+          <details class="about note-about" id="note-about">
+            <summary id="note-summary">About it</summary>
+            <p class="about-text" id="note-text"></p>
+            <div class="about-facts" id="note-facts"></div>
+            <p class="note-foot" id="note-foot" hidden></p>
+            <a class="about-link" id="note-link" href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Read more on Wikipedia</a>
+          </details>
+        </div>
+        <button class="note-close" id="note-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </section>
+
       <p class="coach" id="coach" hidden>Pull a bone out of the drawer and into the body.</p>
       <div class="beacon" id="beacon" hidden></div>
       <div class="locator" id="locator" hidden></div>
@@ -142,6 +168,13 @@
       <section>
         <h3>Body</h3>
         <div class="modes" id="sexes" role="radiogroup" aria-label="Body"></div>
+      </section>
+
+      <section>
+        <label class="toggle">
+          <input type="checkbox" id="whole">
+          <span><strong>Build the whole body</strong><small>Start from the empty outline and build every system into one body: the bones, then the muscles, organs, fascia, blood vessels, nerves and lymph system, each from its own drawer at the top. The rest stays in the body, see-through while you work. The whole body keeps its own progress, apart from each mode on its own; switching starts the app again.</small></span>
+        </label>
       </section>
 
       <section>
@@ -199,6 +232,56 @@
           <li>A connection carried close to its spot on screen drops to that spot's depth, so you can join it from any angle.</li>
           <li>Organs keep their shape, so once one connection is made the organ hangs where it belongs, and each of its other connections that comes to rest on its spot joins by itself. With every connection made, the organ settles into place. One left off its spot (on Expert, say) still has its handle: drag it there.</li>
           <li>The panel lists each connection in its colour. On Relaxed, the spots for the organ in hand glow in the same colours, wherever they are in the body. Show me where marks them on any setting.</li>
+          <li>Spinal fluid, a tab of its own, holds the spaces cerebrospinal fluid fills: the four ventricles of the brain, the aqueduct between the third and the fourth, the central canal of the cord, and the subarachnoid space round the brain and round the cord (drawn clear, as the fluid is), with the choroid plexus that makes it. Flow, beside the tabs, shows the fluid's way through what is in place.</li>
+          <li>Linings, beside the tabs, shows the mucous membranes: the organs lined by one (the airway, the gut from the oesophagus to the rectum, the gallbladder, the urinary and reproductive tracts, the nose) are washed pink and the rest go see-through. A mucous membrane is a lining a fraction of a millimetre to a few millimetres thick, too thin to draw apart from its organ, so the organ stands for it; About this organ says what epithelium lines it.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Fascia</h3>
+        <ul class="howto">
+          <li>Switch to Fascia at the top to sheathe the skeleton: the deep fasciae of the limbs and trunk (the fascia lata and iliotibial tract, the crural, brachial and antebrachial fasciae, the layers of the thoracolumbar fascia), the aponeuroses of the scalp, palm and sole, the septa between the muscle compartments, the retinacula that hold tendons down at the wrist, ankle and knee, the tendon sheaths of the hand and foot, and the bursae.</li>
+          <li>Each has one or two connections: where it attaches, or for a sheath or a bursa, the bone it lies on. Drag each handle to its spot, as in Organs. The skeleton stays solid here, since fascia lies on it; Bones makes it see-through.</li>
+          <li>The superficial fascia under the skin is not modelled, and the thoracolumbar fascia is drawn in less detail than the rest.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Blood vessels</h3>
+        <ul class="howto">
+          <li>Switch to Vessels at the top to build the circulation: every vessel BodyParts3D models, from the aorta and venae cavae to the branches of the coronary arteries, the arteries of the brain and the veins of the hands and feet, with the four chambers of the heart they leave and return to. Arteries are red, veins blue; the pulmonary arteries, which carry blood without oxygen, are blue too, and the pulmonary veins red; the hepatic portal vein and its tributaries are violet.</li>
+          <li>A vessel's first connection is where it joins its parent: an artery From the vessel it branches from, a vein Into the one it drains into. A long vessel's far end is its second: On to the artery it carries on as, or From the vein that drains into it.</li>
+          <li>Where a vessel between two is not modelled (the external carotid artery, the thyrocervical trunk, the palmar arches), a vessel joins the nearest one up the tree, and its description says what lies between.</li>
+          <li>Flow, beside the tabs, sends blood through what is in place: away from the heart in the arteries, back to it in the veins, through the liver by the portal vein.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Nerves</h3>
+        <ul class="howto">
+          <li>Switch to Nerves at the top to wire the body: the spinal cord, its roots and the cauda equina, the cranial nerves, the brachial, lumbar and sacral plexuses and their branches out to the fingers and toes, the intercostal nerves, and the sympathetic trunk.</li>
+          <li>A nerve's first connection is where it branches off: From the cord, a plexus or the nerve it comes from. A long nerve's far end is its second. About this nerve gives its roots and the muscles it supplies; About this muscle, in Muscles, names its nerve and roots.</li>
+          <li>Signals, beside the tabs, sends impulses along what is in place: out from the cord to the muscles in amber, in from the skin in blue, and along the sympathetic chain in violet.</li>
+          <li>Dermatomes colours the outline by the spinal nerve that feels each strip of skin, and on the face by the three divisions of the trigeminal nerve. Tap the skin to name one: what it covers, the key spot where it is tested, where its root leaves the spine, and the organs that can refer pain to it. The steps under its name go up and down the body. The map is schematic, after the standard charts: real dermatomes overlap, and vary from person to person.</li>
+          <li>Entrapments rings twenty places where a nerve is often pinched, from the thoracic outlet and the carpal tunnel to piriformis and the neck of the fibula. Tap a ring for the nerve, what pinches it there, how it feels and what it means for massage; the steps go from site to site. A ring behind the body from where you look is drawn faint.</li>
+          <li>The source atlas does not model a few nerves: the phrenic nerve, the branches of the cervical plexus, the lateral and medial cords of the brachial plexus, the inferior gluteal nerve and the subcostal nerve. A nerve whose parent is missing joins the nearest one up the tree.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Lymph</h3>
+        <ul class="howto">
+          <li>Switch to Lymph at the top to lay out the lymphatic system: about a hundred named groups of lymph nodes, and the spleen, thymus and palatine tonsils.</li>
+          <li>A group of nodes has one connection: Drains to, the group its lymph goes to next, or the lymph trunk that takes it on to a vein at the root of the neck. Lymph runs from group to group toward the trunks, which is the way lymphatic drainage massage follows.</li>
+          <li>Flow, beside the tabs, shows lymph moving through what is in place: from each group to the next, and on to the veins at the root of the neck.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>The whole body</h3>
+        <ul class="howto">
+          <li>Build the whole body, above, starts from the empty outline and builds every system into one body. The switch at the top picks the drawer you pull from. Everything else you have placed stays in the body, see-through while you work, and the skeleton is the bones you have put in.</li>
+          <li>The whole body keeps its own progress, apart from each mode on its own, and turning it off takes you back to those as you left them. Bone features is not part of it.</li>
         </ul>
       </section>
 
@@ -219,7 +302,7 @@
         <ul class="howto">
           <li>See-through, next to the drawer's tabs, makes everything from the tab showing see-through once it is in place, so you can see what is behind and inside. On All it does the whole mode. Press it again to make them solid.</li>
           <li>To do one at a time, tap something in place and press See-through in its panel.</li>
-          <li>In Muscles and Organs, Bones does the same for the skeleton.</li>
+          <li>In Muscles, Organs, Fascia, Blood vessels and Lymph, Bones does the same for the skeleton.</li>
           <li>A tap on something see-through picks whatever is behind it.</li>
         </ul>
       </section>
@@ -261,6 +344,15 @@
         <p class="quiet">The detailed bones of Bone features, and where each feature is on them, come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, whose labels name the features of its bones and point to each one; each of its bones is fitted onto this skeleton. Where the atlas labels one bone of a series and not the others (the third lumbar vertebra, the fourth cervical, the sixth rib, the third metacarpal and metatarsal, the phalanges of the middle finger and the third toe), its features were carried onto the rest by fitting the labelled bone onto each. A left bone is the mirror image of the right. The Latin names are the Terminologia Anatomica's (TA2), as Z-Anatomy lists them. The bone features as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>.</p>
         <h3>About the organ models</h3>
         <p class="quiet">Organ shapes come from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (CC Attribution 4.0) and, for what BodyParts3D does not model (the lobes of the lungs, the chambers of the heart, the lobes of the cerebrum, the parotid and thyroid glands), from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, fitted onto this skeleton, as is the ductus deferens. The woman's organs are from the Human Reference Atlas, as above. The cecum and the sigmoid colon were cut from BodyParts3D's ascending and descending colon. The organ models as adapted here are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each connection goes was found from where the organ meets its neighbour, checked against standard anatomy. Each organ's description was written for this app; the link under it opens its article on the English Wikipedia.</p>
+        <p class="quiet">The spaces of the spinal fluid come from BodyParts3D (the ventricles, the aqueduct, the central canal and the choroid plexus) and Z-Anatomy (the spinal dura, which the space round the cord fills); the space round the brain was drawn for this app as a thin shell over the brain. The lining of the nose is Z-Anatomy's.</p>
+        <h3>About the fascia models</h3>
+        <p class="quiet">The fasciae, retinacula, tendon sheaths and bursae come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, fitted onto this skeleton; the thinnest sheets were given a little thickness so they can be picked up. As adapted here they are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each one attaches is from standard anatomy; a sheath or bursa connects to the bone it lies on. Each description was written for this app; the link under it opens an article on the English Wikipedia, about the structure itself or, where it has none, about the one it belongs to.</p>
+        <h3>About the blood vessel models</h3>
+        <p class="quiet">The vessels are every blood vessel in the "is a" set of <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (CC Attribution 4.0), with the chambers of the heart from Z-Anatomy and, in the female body, her uterine arteries and veins from the Human Reference Atlas female blood vasculature (CC Attribution 4.0), placed in her pelvis. A few of BodyParts3D's files are filed under the wrong name; those were renamed by where they lie (two it lists among the dorsal digital arteries are the fibular arteries). Which vessel each joins is from standard anatomy and, where the name leaves it open, from where the two touch. As adapted here the vessels are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Each description was written for this app; the link under it opens an article on the English Wikipedia, about the vessel or, for small branches, about its parent or the segment it feeds.</p>
+        <h3>About the nerve models</h3>
+        <p class="quiet">The nerves come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, which draws most of them as lines: they were fitted onto this skeleton and given round tubes for this app; the spinal cord, its ganglia and the cranial nerves it models as shapes are its own. As adapted here the nerves are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Which nerve each branches from, its roots and the muscles it supplies are from standard anatomy. The dermatome map was drawn for this app on the outline from the skeleton under it, after the standard charts (Keegan and Garrett's) and the key sensory points of the International Standards for Neurological Classification of Spinal Cord Injury; the entrapment sites were placed from the bones beside them. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
+        <h3>About the lymph models</h3>
+        <p class="quiet">The groups of lymph nodes and the palatine tonsils come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy</a>, fitted onto this skeleton, and the spleen and thymus from BodyParts3D, as in Organs; as adapted here they are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each group drains is from standard anatomy. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
       </section>
     </div>
   </dialog>
