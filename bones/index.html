@@ -6,9 +6,9 @@
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/app-CwBmeLEC.js"></script>
+  <script type="module" crossorigin src="./assets/app-Bw5NKR9F.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/data-DPni9fYP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CGBf-2li.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CLelppqk.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -21,11 +21,12 @@
         <button type="button" role="radio" aria-checked="true" data-game="bones">Bones</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="muscles">Muscles</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="organs">Organs</button>
-        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="features"><span class="switch-full">Bone features</span><span class="switch-short" aria-hidden="true">Features</span></button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="features" aria-label="Bone features"><span class="switch-full">Bone features</span><span class="switch-short" aria-hidden="true">Features</span></button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="fascia">Fascia</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="vessels" aria-label="Blood vessels">Vessels</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="nerves">Nerves</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="lymph">Lymph</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="sen" aria-label="Sen lines"><span class="switch-full">Sen lines</span><span class="switch-short" aria-hidden="true">Sen</span></button>
       </div>
       <button class="btn" id="open-options" type="button">Options</button>
       <div class="progress" id="progress" role="progressbar" aria-label="Bones in place" aria-valuemin="0" aria-valuemax="206" aria-valuenow="0"><i id="progress-fill"></i></div>
@@ -173,7 +174,11 @@
       <section>
         <label class="toggle">
           <input type="checkbox" id="whole">
-          <span><strong>Build the whole body</strong><small>Start from the empty outline and build every system into one body: the bones, then the muscles, organs, fascia, blood vessels, nerves and lymph system, each from its own drawer at the top. The rest stays in the body, see-through while you work. The whole body keeps its own progress, apart from each mode on its own; switching starts the app again.</small></span>
+          <span><strong>Build the whole body</strong><small>Start from the empty outline and build every system into one body: the bones, then the muscles, organs, fascia, blood vessels, nerves, lymph system and Sen lines, each from its own drawer at the top. The rest stays in the body, see-through while you work. The whole body keeps its own progress, apart from each mode on its own; switching starts the app again.</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="full">
+          <span><strong>Everything already in place</strong><small>The same one body with nothing to build: every bone, muscle, organ, fascia, blood vessel, nerve, lymph group, Sen line and marma is in place. The switch at the top picks the system you look at and tap to read about; the rest of the body shows through round it, and Body, beside the tabs, puts it away. What you have built in each mode, and in Build the whole body, is kept as you left it; switching starts the app again.</small></span>
         </label>
       </section>
 
@@ -278,10 +283,28 @@
       </section>
 
       <section>
+        <h3>Sen lines</h3>
+        <ul class="howto">
+          <li>Switch to Sen lines at the top to lay the energy lines of Thai massage on the body: the ten main Sen, and the working lines pressed along the legs, the arms and beside the spine.</li>
+          <li>Each Sen has two connections: From the navel, where all ten start, and Ends at, where it comes out (a nostril, an eye, an ear, the tongue, the fingers and toes, the anus, the urethra or the genitals). Sen Kalathari is in four pieces, one to each hand and foot, and Sen Nanthakrawat divides at the pubis. A working line joins at both its ends, from the ankle or wrist up, or from the base of the spine.</li>
+          <li>About this line gives its course, what it is worked for in Thai tradition, and which working lines go with which Sen. That is the tradition's own account, not a medical claim.</li>
+          <li>In place, a Sen or a working line is a thread of light in its own colour. A lotus under it shows through its glow; a tap where it runs through a bud takes the bud.</li>
+          <li>Flow, beside the tabs, traces each Sen in place from the navel out to where it ends.</li>
+          <li>The lines and marmas are laid on a body with everything else already in place, seen through: its bones, muscles, organs, fasciae, blood vessels, nerves and lymph system, however far you have got with those in their own modes. Body, beside the tabs, takes it away and leaves the outline alone. In Build the whole body, they go on what you have built so far instead.</li>
+          <li>The four marma tabs hold the 107 marma points of Ayurveda, to put on their spots: 22 on the legs, 22 on the arms, 26 on the trunk and 37 on the head and neck. Each is a lotus, drawn at the size the classical texts give it in the body's own finger-widths: a closed bud half a finger or one finger across, or an open flower lying on the skin two, three or four fingers across (four is the palm; the twelve on the neck overlap, as their sizes say). The bigger the marma, the more petals: 4, 6, 10, 12 or 16. Its colour says what the texts say an injury there does: red fatal soon, orange fatal in time, violet fatal when something lodged there is pulled out, blue disabling, yellow painful. Work the red ones only lightly.</li>
+          <li>About this marma gives its meaning, place, size in the person's own finger-widths, what it is made of, what it governs, how it is worked, and the Sen and working lines that pass over it.</li>
+          <li>Schools draw some lines differently. These follow the Old Medicine Hospital in Chiang Mai, as published by its teachers, and the working lines as many schools number them; your teacher's map comes first.</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>The whole body</h3>
         <ul class="howto">
           <li>Build the whole body, above, starts from the empty outline and builds every system into one body. The switch at the top picks the drawer you pull from. Everything else you have placed stays in the body, see-through while you work, and the skeleton is the bones you have put in.</li>
           <li>The whole body keeps its own progress, apart from each mode on its own, and turning it off takes you back to those as you left them. Bone features is not part of it.</li>
+          <li>Everything already in place, beside it, opens the same body complete: every piece of every system in place, to look at, tap and read about rather than build. The system picked at the top is solid; every other system shows through round it (the Sen lines and marmas are in their own tab).</li>
+          <li>Body, beside the tabs, puts the rest of the body away and shows that system alone and whole on the outline: all the nerves, say, or every blood vessel. See-through, Bones, Flow and the rest work as they do in each mode; the tabs pick what See-through does.</li>
+          <li>Nothing in it is taken out or started again, and there is no drawer to pull from. It keeps its own choices, and what you have built in each mode and in Build the whole body is as you left it.</li>
         </ul>
       </section>
 
@@ -302,7 +325,7 @@
         <ul class="howto">
           <li>See-through, next to the drawer's tabs, makes everything from the tab showing see-through once it is in place, so you can see what is behind and inside. On All it does the whole mode. Press it again to make them solid.</li>
           <li>To do one at a time, tap something in place and press See-through in its panel.</li>
-          <li>In Muscles, Organs, Fascia, Blood vessels and Lymph, Bones does the same for the skeleton.</li>
+          <li>In Muscles, Organs, Fascia, Blood vessels, Nerves, Lymph and Sen lines, Bones does the same for the skeleton.</li>
           <li>A tap on something see-through picks whatever is behind it.</li>
         </ul>
       </section>
@@ -353,6 +376,9 @@
         <p class="quiet">The nerves come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy, the libre 3D atlas of anatomy</a> by Gauthier Kervyn, which draws most of them as lines: they were fitted onto this skeleton and given round tubes for this app; the spinal cord, its ganglia and the cranial nerves it models as shapes are its own. As adapted here the nerves are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Which nerve each branches from, its roots and the muscles it supplies are from standard anatomy. The dermatome map was drawn for this app on the outline from the skeleton under it, after the standard charts (Keegan and Garrett's) and the key sensory points of the International Standards for Neurological Classification of Spinal Cord Injury; the entrapment sites were placed from the bones beside them. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
         <h3>About the lymph models</h3>
         <p class="quiet">The groups of lymph nodes and the palatine tonsils come from <a href="https://github.com/Z-Anatomy/the-blend" target="_blank" rel="noopener noreferrer">Z-Anatomy</a>, fitted onto this skeleton, and the spleen and thymus from BodyParts3D, as in Organs; as adapted here they are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC Attribution-ShareAlike 4.0</a>. Where each group drains is from standard anatomy. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
+        <h3>About the Sen lines</h3>
+        <p class="quiet">The Sen and the working lines were drawn for this app on the outline, from published descriptions of their courses: the Old Medicine Hospital's handbook, as given by Howard Evans in <cite>A Myofascial Approach to Thai Massage</cite>, C. Pierce Salguero's <cite>Encyclopedia of Thai Massage</cite>, and the Thai Massage Center of Chiang Mai. Schools differ on parts of the courses and on which working line goes with which Sen. The Sen are not anatomical structures, and what each is worked for is the tradition's own account. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
+        <p class="quiet">The 107 marma points, their sizes, what each is made of and what an injury there does are those of the <cite>Sushruta Samhita</cite> (Sharira Sthana, chapter 6). Where each lies on the skin, and what it governs, follow David Frawley, Subhash Ranade and Avinash Lele, <cite>Ayurveda and Marma Therapy</cite>; they were placed for this app on the outline. What a marma governs is Ayurveda's own account, not a medical claim.</p>
       </section>
     </div>
   </dialog>
