@@ -6,9 +6,9 @@
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/app-Bw5NKR9F.js"></script>
+  <script type="module" crossorigin src="./assets/app-DW-xQ97l.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/data-DPni9fYP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CLelppqk.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DBPC46-P.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -90,6 +90,7 @@
         <div class="actions">
           <button class="btn" id="hint" type="button">Show me where</button>
           <button class="btn" id="back" type="button">Put it back</button>
+          <button class="btn" id="out" type="button" hidden>Take it out</button>
           <button class="btn btn-see" id="clear-item" type="button" aria-pressed="false" hidden>See-through</button>
         </div>
       </section>
@@ -155,6 +156,7 @@
         <div class="see" id="see" role="group" aria-label="See-through"></div>
       </div>
       <div class="cells" id="cells"></div>
+      <ul class="placed" id="placed" aria-label="In place" hidden></ul>
       <p class="drawer-empty" id="drawer-empty" hidden></p>
     </aside>
   </div>
@@ -178,7 +180,7 @@
         </label>
         <label class="toggle">
           <input type="checkbox" id="full">
-          <span><strong>Everything already in place</strong><small>The same one body with nothing to build: every bone, muscle, organ, fascia, blood vessel, nerve, lymph group, Sen line and marma is in place. The switch at the top picks the system you look at and tap to read about; the rest of the body shows through round it, and Body, beside the tabs, puts it away. What you have built in each mode, and in Build the whole body, is kept as you left it; switching starts the app again.</small></span>
+          <span><strong>Everything already in place</strong><small>The same one body with nothing left to build: every bone, muscle, organ, fascia, blood vessel, nerve, lymph group, Sen line and marma is in place. The switch at the top picks the system you look at and tap to read about; the rest of the body shows through round it, and Body, beside the tabs, puts it away. Take a piece out to place it yourself; Start again, below, puts back what is out of the system you are on. What you have built in each mode, and in Build the whole body, is kept as you left it; switching starts the app again.</small></span>
         </label>
       </section>
 
@@ -197,7 +199,7 @@
       <section id="haptics-section" hidden>
         <label class="toggle">
           <input type="checkbox" id="haptics">
-          <span><strong>Haptics</strong><small>A light tap when a piece comes up out of the drawer and when it reaches its spot (on Relaxed and Standard), a firmer one when a muscle's end or an organ's connection holds, and a thud when it is in place.</small></span>
+          <span><strong>Haptics</strong><small>A light tap when a piece comes up out of the drawer, or is taken out of the body again, and when it reaches its spot (on Relaxed and Standard), a firmer one when a muscle's end or an organ's connection holds, and a thud when it is in place.</small></span>
         </label>
       </section>
 
@@ -212,6 +214,8 @@
           <li>Pinch or scroll to zoom. On a trackpad, swipe sideways with two fingers to turn the body.</li>
           <li>To slide the body across the view, drag with two fingers on a touch screen, or with the right button, or hold Space and drag. To roll the view, twist two fingers or hold Alt and drag.</li>
           <li>With a bone in hand, a tap on the body puts it on that spot. With nothing in hand, a tap on a set bone names it. Double-tap to zoom in.</li>
+          <li>To take out one that is in place, tap it and choose Take it out: it goes back into the drawer where it was, ringed for a moment so you can see it, to be placed again. This works for the pieces of every mode. Taking one out of a finished body reopens it; it is finished again when the piece is back.</li>
+          <li>To pick one that is in place by its name, choose In place at the head of the drawer's tabs (on a phone, the list button beside the magnifier). The drawer turns into a list of everything in place, under each tab's name; a tab shows its own. Pick a name and that piece is in hand where it is in the body, brought into view and ringed, as if you had tapped it: the way to get hold of one that is small, or deep under the rest, to read about it, make it see-through or take it out. The list stays up for the next one, and marks the one you tap in the body. Choose In place again for the drawer. Each mode has its own list.</li>
           <li>Open About this bone, under the name of the bone in hand, for a short description and a link to its Wikipedia article.</li>
           <li>To find one by name, type part of it in the search box of the drawer (on a phone, tap the magnifier beside the tabs first) and pick from the list. One still in the drawer is shown there; one already in the body is brought into view, ringed, and for a moment shows through whatever covers it. A bone answers to its Latin name too, and a group's name finds its members: try hamstring or rotator cuff in Muscles. In Bone features it finds a bone to bring up, then that bone's features. With names turned off there is no search, but for a bone's features.</li>
         </ul>
@@ -304,7 +308,8 @@
           <li>The whole body keeps its own progress, apart from each mode on its own, and turning it off takes you back to those as you left them. Bone features is not part of it.</li>
           <li>Everything already in place, beside it, opens the same body complete: every piece of every system in place, to look at, tap and read about rather than build. The system picked at the top is solid; every other system shows through round it (the Sen lines and marmas are in their own tab).</li>
           <li>Body, beside the tabs, puts the rest of the body away and shows that system alone and whole on the outline: all the nerves, say, or every blood vessel. See-through, Bones, Flow and the rest work as they do in each mode; the tabs pick what See-through does.</li>
-          <li>Nothing in it is taken out or started again, and there is no drawer to pull from. It keeps its own choices, and what you have built in each mode and in Build the whole body is as you left it.</li>
+          <li>To practise in it, tap a piece and choose Take it out: it goes into the drawer, to be placed again against the rest of the body. What is out stays out, in every tab and the next time the app opens, until you place it or choose Put them all back in place under Start again. Nothing in it is ever finished: there is no closing card.</li>
+          <li>It keeps its own record, and what you have built in each mode and in Build the whole body is as you left it.</li>
         </ul>
       </section>
 
@@ -341,6 +346,26 @@
       <section>
         <h3>Saving</h3>
         <p class="quiet" id="save-note"></p>
+        <p class="quiet">To keep a copy, or to carry your progress to another browser or device, export it: one JSON file with every mode, both whole bodies and your settings. Importing a file replaces what is here with what it holds.</p>
+        <div class="transfer">
+          <button class="btn" id="export-progress" type="button">Export progress</button>
+          <button class="btn" id="import-progress" type="button">Import progress</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="quiet" id="transfer-note" role="status" hidden></p>
+        <div class="confirm" id="import-confirm" hidden>
+          <button class="btn btn-solid" id="import-yes" type="button">Replace progress on this device</button>
+          <button class="btn" id="import-no" type="button">Keep what is here</button>
+        </div>
+        <details class="transfer-text" id="transfer-text">
+          <summary>As text</summary>
+          <p class="quiet">Where a file will not do. Export also puts your progress here, to copy; progress pasted here can be imported.</p>
+          <textarea id="progress-text" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Progress as text"></textarea>
+          <div class="transfer">
+            <button class="btn" id="copy-progress" type="button">Copy</button>
+            <button class="btn" id="import-text" type="button">Import this text</button>
+          </div>
+        </details>
       </section>
 
       <section>
