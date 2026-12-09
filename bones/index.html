@@ -6,9 +6,10 @@
   <title>206 Bones</title>
   <meta name="description" content="Rebuild a human skeleton: drag each of the 206 bones to its place in the body.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133029'/%3E%3Cpath d='M9 9a3 3 0 0 1 5 1l8 8a3 3 0 1 1 1 5 3 3 0 1 1-5-1l-8-8a3 3 0 1 1-1-5z' fill='%23ece4cf'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/app-DW-xQ97l.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/data-DPni9fYP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DBPC46-P.css">
+  <script type="module" crossorigin src="./assets/app-W2H9BJ-G.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/data-CjmAYTzV.js">
+  <link rel="modulepreload" crossorigin href="./assets/MeshBVH-BjqWBy41.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-03XYGzov.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -27,6 +28,7 @@
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="nerves">Nerves</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="lymph">Lymph</button>
         <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="sen" aria-label="Sen lines"><span class="switch-full">Sen lines</span><span class="switch-short" aria-hidden="true">Sen</span></button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-game="postures">Postures</button>
       </div>
       <button class="btn" id="open-options" type="button">Options</button>
       <div class="progress" id="progress" role="progressbar" aria-label="Bones in place" aria-valuemin="0" aria-valuemax="206" aria-valuenow="0"><i id="progress-fill"></i></div>
@@ -117,6 +119,36 @@
         </button>
       </section>
 
+      <section class="note-card posture-card" id="posture-card" aria-label="Posture" hidden>
+        <div class="note-plate" aria-live="polite">
+          <p class="note-kind" id="posture-kind"></p>
+          <h2 class="bone-name" id="posture-name"></h2>
+          <p class="bone-len posture-dosha" id="posture-dosha"></p>
+          <p class="bone-len posture-works" id="posture-works" hidden></p>
+          <p class="bone-len posture-rock" id="posture-rock" hidden></p>
+          <div class="mover posture-player" id="posture-player" hidden>
+            <div class="mover-row">
+              <button class="mover-play" id="posture-play" type="button" aria-pressed="false" aria-label="Play the posture">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path class="mover-icon-play" d="M5 3.2v9.6L13 8z"/><path class="mover-icon-pause" d="M4.5 3.2h2.6v9.6H4.5zM8.9 3.2h2.6v9.6H8.9z"/></svg>
+              </button>
+              <div class="mover-track">
+                <input class="mover-amount" id="posture-amount" type="range" min="0" max="1000" step="1" value="0" aria-label="From the start of the posture to its end">
+              </div>
+            </div>
+          </div>
+          <p class="mover-none" id="posture-pending" hidden></p>
+          <div class="note-steps">
+            <button class="note-step" id="posture-prev" type="button"></button>
+            <button class="note-step" id="posture-next" type="button"></button>
+          </div>
+          <details class="about note-about" id="posture-about">
+            <summary>About this posture</summary>
+            <p class="about-text" id="posture-text"></p>
+            <p class="note-foot" id="posture-source"></p>
+          </details>
+        </div>
+      </section>
+
       <p class="coach" id="coach" hidden>Pull a bone out of the drawer and into the body.</p>
       <div class="beacon" id="beacon" hidden></div>
       <div class="locator" id="locator" hidden></div>
@@ -158,6 +190,14 @@
       <div class="cells" id="cells"></div>
       <ul class="placed" id="placed" aria-label="In place" hidden></ul>
       <p class="drawer-empty" id="drawer-empty" hidden></p>
+      <section class="postures" id="postures" aria-label="Postures" hidden>
+        <div class="postures-head">
+          <div class="chips" id="posture-sequences" role="group" aria-label="Sequence"></div>
+          <button class="btn btn-see" id="posture-therapist" type="button" aria-pressed="true">Therapist</button>
+        </div>
+        <div class="posture-views" id="posture-views" role="radiogroup" aria-label="Show the client as"></div>
+        <ol class="posture-list" id="posture-list"></ol>
+      </section>
     </aside>
   </div>
 
@@ -300,6 +340,18 @@
           <li>Schools draw some lines differently. These follow the Old Medicine Hospital in Chiang Mai, as published by its teachers, and the working lines as many schools number them; your teacher's map comes first.</li>
         </ul>
       </section>
+      <section>
+        <h3>Postures</h3>
+        <ul class="howto">
+          <li>Switch to Postures at the top to see sequences of postures: the courses of Thai Yoga Massage taught at the Lotus Palm school, two to a sequence (LP 1 &amp; 2, LP 3 &amp; 4, LP 5 &amp; 6), each in the order it is given. A + beside a posture's number marks one that the second course of the pair adds (Lotus Palm 2, 4 or 6). Nothing is built here: pick a sequence above the list and a posture in it, or step to the one before or after from its card.</li>
+          <li>Each posture is shown on two figures on a mat. The therapist is a plain figure. The client is the body the other modes build: Outline, Bones, Muscles, Organs, Fascia, Vessels, Nerves, Lymph, Sen lines or Everything picks what it is seen as, and Body, above, switches between the man's body and the woman's. Therapist puts the therapist away and leaves a ring where each hand was.</li>
+          <li>A posture stands still at its key position. Play takes it through from start to finish, and the slider goes to any moment of it.</li>
+          <li>The therapist's knees and feet stay where they are and the body rocks over them, with the rock the posture calls for, which the card names. In the bamboo rock the trunk sways from side to side as one palm and then the other takes the weight. In the forward rock it comes forward over both palms and back, like a rocking chair.</li>
+          <li>The Sen or working lines a posture works are lit on the client and the muscles it works are coloured, and the card names them. A ring marks each place a hand presses, and tightens as the weight comes onto it.</li>
+          <li>The card says which doshas the posture is recommended for, or how it moves each of them (down reduces, up increases, more arrows are stronger, a triangle is all three alike), as its book gives it.</li>
+          <li>All 170 postures are drawn. Each is shown from one side; it is then repeated from the other.</li>
+        </ul>
+      </section>
 
       <section>
         <h3>The whole body</h3>
@@ -404,6 +456,8 @@
         <h3>About the Sen lines</h3>
         <p class="quiet">The Sen and the working lines were drawn for this app on the outline, from published descriptions of their courses: the Old Medicine Hospital's handbook, as given by Howard Evans in <cite>A Myofascial Approach to Thai Massage</cite>, C. Pierce Salguero's <cite>Encyclopedia of Thai Massage</cite>, and the Thai Massage Center of Chiang Mai. Schools differ on parts of the courses and on which working line goes with which Sen. The Sen are not anatomical structures, and what each is worked for is the tradition's own account. Each description was written for this app; the link under it opens an article on the English Wikipedia.</p>
         <p class="quiet">The 107 marma points, their sizes, what each is made of and what an injury there does are those of the <cite>Sushruta Samhita</cite> (Sharira Sthana, chapter 6). Where each lies on the skin, and what it governs, follow David Frawley, Subhash Ranade and Avinash Lele, <cite>Ayurveda and Marma Therapy</cite>; they were placed for this app on the outline. What a marma governs is Ayurveda's own account, not a medical claim.</p>
+        <h3>About the postures</h3>
+        <p class="quiet">The postures, their order and what each is recommended for are those of Kam Thye Chow's <cite>Thai Yoga Massage</cite> (Healing Arts Press, 2002), for Lotus Palm 1 and 2; of Kam Thye Chow and Emily Moody's <cite>Thai Yoga Therapy for Your Body Type</cite> (Healing Arts Press, 2006), for Lotus Palm 3 and 4; and of Kam Thye Chow's <cite>Advanced Thai Yoga Massage</cite> (Healing Arts Press, 2011), for Lotus Palm 5 and 6. Lotus Palm 1 and 3 are each book's basic session, and 2 and 4 the postures its extended session adds; of the advanced book's practice series, the postures it marks as taught in the school's sixth course are Lotus Palm 6, and the rest Lotus Palm 5. That reading of Lotus Palm 4 and 5 has not been checked against the courses. The two figures were posed for this app from the books' instructions, each hand put on the client's skin where the posture has it; no text or picture from the books is reproduced, and each description was written for this app. It is a picture of where the two bodies and the hands are, not a lesson: the postures are learned from a teacher. Soft tissue is carried by the joints round it and does not bulge or stretch as a living body's would.</p>
       </section>
     </div>
   </dialog>
