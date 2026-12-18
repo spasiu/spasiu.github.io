@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Witch Flight 1487</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23ffcf70%22/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="loading" class="screen">
+    <h1>Witch Flight <span>1487</span></h1>
+    <p id="loading-text">Waking your witch…</p>
+    <div class="bar"><div id="loading-bar"></div></div>
+  </div>
+
+  <div id="select" class="screen hidden">
+    <header>
+      <h1>Witch Flight <span>1487</span></h1>
+      <p class="tag">Make your witch, then fly her through the valley in the evening light.</p>
+    </header>
+    <section id="builder" aria-label="Character builder">
+      <input id="b-name" type="text" maxlength="28" aria-label="Her name" spellcheck="false" autocomplete="off">
+      <nav id="b-tabs" role="tablist" aria-label="What to change"></nav>
+      <div id="b-body"></div>
+      <div id="b-foot">
+        <button id="b-undo" disabled title="Take back the last change">Undo</button>
+        <button id="b-random" title="Throw the dice for this tab (on Origin: for all of her)">Randomise</button>
+        <button id="b-reset" title="This tab as the witch she started from has it (on Origin: all of her)">Reset</button>
+        <button id="fly" class="primary">Fly</button>
+      </div>
+      <p id="best"></p>
+    </section>
+    <aside id="help" class="collapsed">
+      <h3><button id="help-toggle" aria-expanded="false">Controls <kbd>H</kbd></button></h3>
+      <table>
+        <tr><td>W / S or ↑ / ↓</td><td>nose down / up <small>(I inverts)</small></td></tr>
+        <tr><td>A / D or ← / →</td><td>bank and turn</td></tr>
+        <tr><td>Shift or Space</td><td>boost</td></tr>
+        <tr><td>Ctrl or C</td><td>brake</td></tr>
+        <tr><td>F or left click</td><td>cast a spell</td></tr>
+        <tr><td>E or right click</td><td>broom ability</td></tr>
+        <tr><td>Drag the view</td><td>look around her <small>(scroll zooms, V snaps back)</small></td></tr>
+        <tr><td>&lt; / &gt;</td><td>turn the view</td></tr>
+        <tr><td>Q</td><td>look back</td></tr>
+        <tr><td>M</td><td>fly with the mouse instead <small>(click the view)</small></td></tr>
+        <tr><td>X</td><td>show her muscles at work</td></tr>
+        <tr><td>R</td><td>restart the course</td></tr>
+        <tr><td>Esc or P</td><td>pause</td></tr>
+      </table>
+      <p>Dive to gather speed, pull up to spend it. Fly the rings in order, shoot the lanterns down, gather wisps of light to refill your boost. A gamepad works too.</p>
+    </aside>
+    <p id="view-hint">Drag to turn the view · scroll to zoom · double-click to reset</p>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="h-left">
+      <div id="h-name"></div>
+      <div id="h-ability"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="track"/><circle cx="20" cy="20" r="17" id="h-ab-ring" class="fill"/></svg><span id="h-ab-name"></span><kbd>E</kbd></div>
+    </div>
+    <div id="h-centre">
+      <div id="h-rings"></div>
+      <div id="h-time"></div>
+    </div>
+    <div id="h-right"><div id="h-score">0</div><div id="h-lanterns"></div></div>
+    <div id="h-msg"></div>
+    <div id="h-arrow"></div>
+    <div id="h-hint">Drag to look around her · scroll to zoom · V snaps back behind</div>
+    <div id="h-muscles">
+      <h4>Muscles at work <small><i class="warm"></i>shortened <i class="cool"></i>let out</small></h4>
+      <div id="h-muscles-list"></div>
+    </div>
+    <div id="h-bottom">
+      <div class="gauge"><span id="h-speed">0</span><small>km/h</small></div>
+      <div class="bars">
+        <div class="b"><label>Boost</label><div class="track"><div id="h-boost"></div></div></div>
+        <div class="b"><label>Vigour</label><div class="track"><div id="h-vigour"></div></div></div>
+      </div>
+      <div class="gauge"><span id="h-alt">0</span><small>m up</small></div>
+    </div>
+    <div id="touch">
+      <div id="touch-stick"><div class="knob"></div></div>
+      <button id="touch-boost">Boost</button>
+      <button id="touch-spell">Spell</button>
+      <button id="touch-ability">Ability</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <h2>Paused</h2>
+    <button id="resume" class="primary">Resume</button>
+    <button id="restart">Restart the course</button>
+    <button id="change">Change your witch</button>
+    <label><input type="checkbox" id="invert"> Invert up and down</label>
+    <label><input type="checkbox" id="mouse-steer"> Fly with the mouse (otherwise it turns the view)</label>
+    <label><input type="checkbox" id="muscle-view"> Show her muscles at work (X)</label>
+    <label><input type="checkbox" id="mute"> Mute</label>
+  </div>
+
+  <div id="finish" class="screen hidden">
+    <h2>Course flown</h2>
+    <p id="finish-text"></p>
+    <button id="again" class="primary">Fly it again</button>
+    <button id="freefly">Keep flying</button>
+    <button id="change2">Change your witch</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
